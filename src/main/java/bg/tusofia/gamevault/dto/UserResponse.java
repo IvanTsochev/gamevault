@@ -1,0 +1,25 @@
+package bg.tusofia.gamevault.dto;
+
+import bg.tusofia.gamevault.entity.Role;
+import bg.tusofia.gamevault.entity.User;
+
+import java.time.Instant;
+
+public record UserResponse(
+        Long id,
+        String email,
+        String displayName,
+        Role role,
+        boolean googleLinked,
+        Instant createdAt
+) {
+    public static UserResponse from(User user) {
+        return new UserResponse(
+                user.getId(),
+                user.getEmail(),
+                user.getDisplayName(),
+                user.getRole(),
+                user.getGoogleId() != null,
+                user.getCreatedAt());
+    }
+}
